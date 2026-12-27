@@ -34,6 +34,24 @@ Le plugin Google Services Android est activé automatiquement lorsque le fichier
 `google-services.json` existe. Ce fichier est ignoré par Git. Sans lui,
 l’application affiche un écran expliquant la configuration manquante.
 
+### Utiliser Firebase dans l’APK construit par GitHub Actions
+
+Pour que l’APK téléchargeable contienne aussi la configuration Firebase :
+
+1. Dans GitHub, ouvrez **Settings → Secrets and variables → Actions** du dépôt.
+2. Cliquez **New repository secret**.
+3. Nommez le secret `FIREBASE_ANDROID_GOOGLE_SERVICES_JSON`.
+4. Ouvrez le fichier `google-services.json` téléchargé depuis Firebase avec un
+   éditeur de texte et collez son contenu complet dans la valeur du secret.
+5. Enregistrez le secret, puis relancez le workflow dans **Actions** (ou
+   poussez un nouveau commit).
+
+Le workflow écrit ce secret temporairement sur le runner GitHub, compile l’APK,
+puis le fichier est supprimé avec le runner. Ne commitez pas le fichier JSON et
+ne le collez pas dans une issue ou un message public. Si le secret n’est pas
+encore défini, le workflow peut quand même compiler un APK sans configuration
+Firebase.
+
 ## Architecture
 
 ```text
