@@ -64,7 +64,7 @@ Pour les exécuter localement :
 ```sh
 flutter pub get
 dart format --output=none --set-exit-if-changed lib test
-flutter analyze --fatal-infos
+flutter analyze
 flutter test
 flutter build apk --release
 ```
